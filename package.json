@@ -1,0 +1,8 @@
+{
+  "name": "tb-303-bass-line",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.mjs"
+  }
+}

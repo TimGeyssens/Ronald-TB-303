@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191a1b">
+  <meta name="description" content="Speel en programmeer een virtuele TB-303 Bass Line. Maak een acid-patroon met accent en slide en bewaar de loop als WAV.">
+  <title>TB-303 · Bass Line</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="machine.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v3"/></symbol>
+    <symbol id="redo" viewBox="0 0 24 24"><path d="m16 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v3"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.78 2.78 0 1 1 4.3 2.38c-1.11.73-1.6 1.02-1.6 2.25M12 16.8v.02" /></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="random" viewBox="0 0 24 24"><g transform="rotate(-13 12 12)"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="3.2"/><path d="M8 8h.02M16 8h.02M8 16h.02M16 16h.02M12 12h.02" stroke-width="2.8"/></g></symbol>
+    <symbol id="clear" viewBox="0 0 24 24"><path d="M6.5 6.5 7.6 20q.1 1 1.2 1h6.4q1.1 0 1.2-1l1.1-13.5M4 6h16M9.2 6V3.3h5.6V6M10.35 10v6.8M13.65 10v6.8"/></symbol>
+    <symbol id="saw" viewBox="0 0 26 15"><path d="M1 13 13 2v11L25 2v11"/></symbol>
+    <symbol id="square" viewBox="0 0 26 15"><path d="M1 13V2h8v11h8V2h8"/></symbol>
+    <symbol id="mark" viewBox="0 0 200 34">
+      <path d="M0 1h34c5 0 8.6 3.2 8.6 7.6 0 2.8-1.1 4.5-2.9 5.9H0v-3h32.9c3.9 0 3.9-4.9 0-4.9H0zM0 16h36c4.3 0 6.5 2.6 6.5 7v5.5c0 1.9.4 3.4 1.7 4.5H36c-.5-.8-.8-2-.8-3.8v-5c0-2-1.2-3-3.5-3H0zM0 22.8h7.6V33H0zM9.3 22.8h20.2c2.8 0 3.9 1.2 3.9 3.9V33H9.3z"/>
+      <path fill-rule="evenodd" d="M50 1h22.5C80 1 84 4.1 84 10c0 3.6-1.7 6.2-5.3 7.4 3.2 1.3 4.5 3.6 4.5 7.5 0 4.7.5 6.4 1.8 8.1h-8.2c-.9-1.2-1-3.9-1-7.4 0-3.7-1.9-5.1-6-5.1H57.6V33H50zM57.6 7v7.5h13.9c3.2 0 4.6-1.2 4.6-3.8S74.7 7 71.4 7zM99.4 9.8c9.7 0 14.2 4.7 14.2 12s-4.5 11.9-14.2 11.9-14.1-4.7-14.1-11.9 4.5-12 14.1-12zm0 5.3q-7 0-7 6.7t7 6.7 7-6.7-7-6.7zM115.6 1h7.3v32h-7.3zM126 17.4c.4-5.1 4.6-7.6 12-7.6 8.8 0 12.5 2.3 12.5 8v10c0 2 .3 3.8 1.2 5.2h-7.2l-.8-2.2c-2.4 2-5.8 2.9-9.9 2.9-5.7 0-9.1-2.4-9.1-7 0-5.2 3.9-6.9 9.9-7.3l5.5-.5c2.2-.2 3.4-.7 3.4-2.1 0-1.5-1.6-2.3-5.1-2.3-3.1 0-5 .6-5.4 2.9zM143.6 22q-1.5.7-5.5 1.1c-4.1.4-6.1 1-6.1 3.2 0 1.6 1.5 2.5 4.1 2.5 4.1 0 7.5-1.9 7.5-5.1zM153 10.4h7v2.7c2.2-2.3 4.7-3.3 8-3.3 6.4 0 9.7 3.4 9.7 9v14.2h-7.1V20.1c0-3.1-1.4-4.7-4.7-4.7-3.7 0-5.8 2.1-5.8 5.7V33H153z" transform="translate(7 0) scale(.86 1)"/>
+      <path fill-rule="evenodd" d="M186 1v12q-2.8-3.2-8.6-3.2c-7.5 0-12.5 4.9-12.5 12 0 7 4.8 11.9 12.4 11.9q6 0 9.1-3.3V33h7.3V1zm-6.6 14.1q7 0 7 6.7t-7 6.7-7-6.7 7-6.7z" transform="translate(-2.2 0)"/>
+    </symbol>
+  </svg>
+
+  <main class="studio">
+    <article class="instrument" aria-label="Virtuele TB-303 Bass Line">
+      <div class="rail left"></div>
+      <div class="rail right"></div>
+      <div class="face">
+        <i class="screw tl"></i><i class="screw tr"></i>
+        <i class="screw bl"></i><i class="screw br"></i>
+        <header class="brand">
+          <svg class="logo" role="img" aria-label="Roland" viewBox="0 0 192 34"><use href="#mark" width="200" height="34"/></svg>
+          <div class="stripes"></div>
+          <h1><span class="bass">Bass Line</span> <span class="model">TB-303</span></h1>
+        </header>
+        <section class="tone" aria-label="Klankregeling">
+          <div class="wave-section">
+            <div class="label">Waveform</div>
+            <button type="button" class="wave" id="wave" aria-label="Golfvorm" aria-pressed="false">
+              <span class="waves">
+                <svg class="icon"><use href="#saw"/></svg>
+                <svg class="icon"><use href="#square"/></svg>
+              </span>
+              <span class="slot"><span class="slider"></span></span>
+            </button>
+          </div>
+          <div id="dials"></div>
+        </section>
+
+        <section class="console" aria-label="Afspelen en patronen">
+          <div class="unit start">
+            <div class="label"><i class="bulb" id="runLamp"></i>Run / Stop</div>
+            <button type="button" class="cap orange" id="run" aria-pressed="false" aria-label="Start" title="Start of stop de sequencer (spatiebalk)">
+              <svg viewBox="0 0 60 24" class="transport" aria-hidden="true"><path class="play" d="M5 2v20l17-10z"/><path class="stop" d="M38 4h16v16H38z"/><path d="M29.5 2h1v20h-1z" opacity=".42"/></svg>
+            </button>
+          </div>
+          <div class="unit tempo">
+            <label for="tempoEdit" class="label">Tempo <span>(BPM)</span></label>
+            <div class="counter">
+              <button type="button" class="cap dark" id="slower" aria-label="Tempo verlagen" title="1 BPM trager"><svg class="icon"><use href="#minus"/></svg></button>
+              <div id="tempoDisplay" class="display">
+                <div class="digits" id="tempoDigits" aria-hidden="true"></div>
+                <input type="text" inputmode="numeric" id="tempoEdit" title="Klik om het tempo in te vullen (40–250 BPM)" maxlength="3" autocomplete="off" spellcheck="false">
+              </div>
+              <button type="button" class="cap dark" id="faster" aria-label="Tempo verhogen" title="1 BPM sneller"><svg class="icon"><use href="#plus"/></svg></button>
+            </div>
+          </div>
+          <div class="unit pattern">
+            <span class="label">Pattern</span>
+            <div class="counter">
+              <button type="button" class="cap dark" id="prevPattern" aria-label="Vorig patroon" title="Vorig patroon"><svg class="icon"><use href="#minus"/></svg></button>
+              <button type="button" id="patternDisplay" class="display" title="Patroon kiezen">
+                <span class="digits" id="patternDigits" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="cap dark" id="nextPattern" aria-label="Volgend patroon" title="Volgend patroon"><svg class="icon"><use href="#plus"/></svg></button>
+            </div>
+          </div>
+          <div class="scope" title="Golfvorm van het audiosignaal">
+            <canvas id="scope" aria-label="Oscilloscoop"></canvas>
+          </div>
+          <div class="unit dice">
+            <span class="label">Random</span>
+            <button type="button" class="cap light" id="randomize" aria-label="Willekeurig patroon" title="Genereer een nieuw patroon in deze bank"><svg class="icon"><use href="#random"/></svg></button>
+          </div>
+          <div class="unit erase">
+            <span class="label">Clear</span>
+            <button type="button" class="cap light" id="clearPattern" aria-label="Patroon wissen" title="Wis dit patroon"><svg class="icon"><use href="#clear"/></svg></button>
+          </div>
+        </section>
+
+        <section class="sequence" aria-label="Sequencer">
+          <div class="bar-title">
+            <h2>Step Sequencer</h2><i></i>
+            <button type="button" id="trackName" aria-label="Da Funk van Daft Punk, patroon kiezen" title="Patroon kiezen" hidden>Da Funk<span> · Daft Punk</span></button>
+            <div class="legend"><span><b class="acc-mark"></b>Accent</span><span><b class="slide-mark"></b>Slide</span></div>
+          </div>
+          <div id="steps"></div>
+        </section>
+
+        <section class="program" aria-label="Geselecteerde stap bewerken">
+          <div class="pitch">
+            <div class="bar-title"><h2>Pitch</h2><i></i></div>
+            <div id="keys" aria-label="Klavier"></div>
+          </div>
+          <div class="octave">
+            <div class="bar-title"><h2>Octave</h2><i></i></div>
+            <div class="modifiers">
+              <div class="mod">
+                <span class="label">Down</span>
+                <button type="button" class="cap dark" id="octDown" aria-label="Octaaf omlaag" title="Eén octaaf lager"><svg class="icon"><use href="#minus"/></svg></button>
+              </div>
+              <div class="mod">
+                <span class="label">Up</span>
+                <button type="button" class="cap dark" id="octUp" aria-label="Octaaf omhoog" title="Eén octaaf hoger"><svg class="icon"><use href="#plus"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="edit">
+            <div class="bar-title"><h2>Step Edit</h2><i></i></div>
+            <div class="modifiers">
+              <div class="mod">
+                <span class="label">Rest</span><i class="bulb"></i>
+                <button type="button" class="cap light" id="rest" aria-label="Rust" aria-pressed="false" title="Wissel tussen noot en rust (R)"></button>
+              </div>
+              <div class="mod">
+                <span class="label">Accent</span><i class="bulb"></i>
+                <button type="button" class="cap light" id="accentStep" aria-label="Accent" aria-pressed="false" title="Geef de noot meer nadruk (V)"></button>
+              </div>
+              <div class="mod">
+                <span class="label">Slide</span><i class="bulb"></i>
+                <button type="button" class="cap light" id="slideStep" aria-label="Slide" aria-pressed="false" title="Glijd naar de volgende noot (B)"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <nav class="toolbelt" aria-label="Gereedschap">
+      <div class="tool-group">
+        <button id="undoEdit" title="Ongedaan maken (⌘/Ctrl + Z)" disabled><svg class="icon"><use href="#undo"/></svg><span>Ongedaan maken</span></button>
+        <button id="redoEdit" title="Opnieuw (⌘/Ctrl + Shift + Z)" disabled><svg class="icon"><use href="#redo"/></svg><span>Opnieuw</span></button>
+      </div>
+      <div class="tool-group">
+        <button id="showHelp"><svg class="icon"><use href="#help"/></svg><span>Handleiding</span></button>
+        <button id="export"><svg class="icon"><use href="#download"/></svg><span>WAV exporteren</span></button>
+      </div>
+    </nav>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialogHead"><h2 id="dialogTitle"></h2><button class="dismiss" id="dismiss" title="Sluiten" aria-label="Sluiten"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div id="details"></div>
+  </dialog>
+  <div id="notice" role="status"></div>
+  <template id="manual">
+    <div class="guide">
+      <p>Druk op <b>Run / Stop</b> of de <kbd>spatiebalk</kbd> om het patroon te horen. Verander de klank terwijl de bas loopt.</p>
+      <h3>Een baslijn maken</h3>
+      <p>Kies een stap in de sequencer en speel onderaan een noot. De oranje toets in de sequencer toont welke stap je bewerkt. De rode lampjes geven aan waar een noot staat. Klik nog eens op de gekozen stap om een rust in of uit te schakelen.</p>
+      <p>Met <b>Accent</b> maak je een noot luider en helderder. <b>Slide</b> verbindt ze met de volgende noot. Met <b>Octave</b> zet je de gekozen noot een octaaf hoger of lager.</p>
+      <h3>De klank aanpassen</h3>
+      <p>Sleep een draaiknop op of neer. Hou Shift ingedrukt voor kleine veranderingen. Dubbelklik om de beginwaarde te herstellen. Probeer een hoge <b>Resonance</b> en draai traag aan <b>Cutoff Freq</b>.</p>
+      <h3>Patronen en export</h3>
+      <p>Je start met de 303-riff uit <b>Da Funk</b> van Daft Punk. Klik op het display onder <b>Pattern</b> om de riff te herstellen of kies A1 tot en met B4 voor je andere patronen. De riff heeft een eigen klank met overdrive en een eigen tempo. Wijzigingen en je laatste keuze blijven in deze browser bewaard. Met <b>WAV exporteren</b> krijg je één maat van het huidige patroon.</p>
+      <h3>Sneltoetsen</h3>
+      <div class="shortcuts">
+        <span>Stap kiezen</span><span><kbd>←</kbd> <kbd>→</kbd></span>
+        <span>Witte toetsen</span><kbd>A S D F G H J K</kbd>
+        <span>Zwarte toetsen</span><kbd>W E T Y U</kbd>
+        <span>Octaaf lager of hoger</span><span><kbd>−</kbd> <kbd>+</kbd></span>
+        <span>Rust, accent, slide</span><span><kbd>R</kbd> <kbd>V</kbd> <kbd>B</kbd></span>
+      </div>
+      <p class="fine">Onafhankelijke webversie geïnspireerd op de Roland TB-303. De klank wordt digitaal nagebootst.</p>
+      <button class="action secondary" id="resetSound">Herstel de klankinstellingen</button>
+    </div>
+  </template>
+</body>
+</html>
